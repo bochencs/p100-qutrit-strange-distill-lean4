@@ -1,0 +1,371 @@
+Lean 4.35.0 | project build and kernel replay
+Commands: lean --version; lake build
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+ℹ [1991/2285] Replayed P100.Foundation
+info: P100/Foundation.lean:247:0: 'P100.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Foundation.lean:248:0: 'P100.noisy_fidelity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Foundation.lean:249:0: 'P100.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Foundation.lean:250:0: 'P100.raw_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Foundation.lean:251:0: 'P100.transfer_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Foundation.lean:252:0: 'P100.twirled_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Foundation.lean:253:0: 'P100.twirled_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Foundation.lean:254:0: 'P100.improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Foundation.lean:255:0: 'P100.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Foundation.lean:256:0: 'P100.seed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Foundation.lean:257:0: 'P100.cone_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Foundation.lean:258:0: 'P100.fidelity_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Foundation.lean:259:0: 'P100.necessary_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Foundation.lean:260:0: 'P100.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2090/2332] Replayed P100.Payload
+info: P100/Payload.lean:38:0: 'P100.Exact.jsonBinding' depends on axioms: [propext]
+info: P100/Payload.lean:39:0: 'P100.Exact.jsonVerified' depends on axioms: [propext, Quot.sound]
+ℹ [2395/2441] Replayed P100.Certificate
+info: P100/Certificate.lean:31:0: 'P100.Exact.verified' depends on axioms: [propext]
+info: P100/Certificate.lean:32:0: 'P100.Exact.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Certificate.lean:33:0: 'P100.Exact.binaryClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Certificate.lean:34:0: 'P100.Exact.ternaryClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2427/2441] Replayed P100
+info: P100.lean:40:0: 'P100.Exact.stabilizerClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100.lean:41:0: 'P100.Exact.treeClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100.lean:42:0: 'P100.Exact.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100.lean:43:0: 'P100.Exact.fidelityCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100.lean:44:0: 'P100.Exact.noDistillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100.lean:45:0: 'P100.Exact.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100.lean:46:0: 'P100.Exact.necessaryWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2429/2441] Replayed P100.Arity
+info: P100/Arity.lean:84:0: 'P100.Exact.allArities' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2432/2441] Replayed P100.Protocols
+info: P100/Protocols.lean:23:0: 'P100.Exact.projectedRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Protocols.lean:24:0: 'P100.Exact.projectedTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Protocols.lean:25:0: 'P100.Exact.cliffordObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Protocols.lean:26:0: 'P100.Exact.cliffordCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Protocols.lean:27:0: 'P100.Exact.cliffordNoLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Protocols.lean:28:0: 'P100.Exact.sharpProtocol' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2434/2441] Replayed P100.Kraus
+info: P100/Kraus.lean:84:0: 'P100.Exact.krausWigner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Kraus.lean:85:0: 'P100.Exact.krausTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2435/2441] Replayed P100.Result
+info: P100/Result.lean:46:0: 'P100.Exact.invariantCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Result.lean:47:0: 'P100.Exact.arbitraryDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Result.lean:48:0: 'P100.Exact.sharpCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Result.lean:49:0: 'P100.Exact.noSequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2438/2441] Replayed P100.MatrixTree
+info: P100/MatrixTree.lean:103:0: 'P100.Exact.stabilizerExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/MatrixTree.lean:104:0: 'P100.Exact.projectorSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/MatrixTree.lean:105:0: 'P100.Exact.MatrixTree.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2440/2441] Replayed P100.Obstruction
+info: P100/Obstruction.lean:40:0: 'P100.Exact.matrixInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Obstruction.lean:41:0: 'P100.Exact.postselectedCeiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Obstruction.lean:42:0: 'P100.Exact.sharpObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P100/Obstruction.lean:43:0: 'P100.Exact.impossibleLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2441 jobs).
+build_exit=0
+
+Verbose kernel replay, grouped by build stage (Lean output).
+The first local launcher emitted a shell diagnostic after the final module line.
+An independent replay of the final theorem module is recorded below.
+
+Command: lake env leanchecker --verbose P100
+replaying P100.Test15
+replaying P100.Test34
+replaying P100.Test66
+replaying P100.Test47
+replaying P100.Test173
+replaying P100.Test180
+replaying P100.Binary5
+replaying P100.Test120
+replaying P100.Binary8
+replaying P100.Pair245
+replaying P100.Test168
+replaying P100.Test82
+replaying P100.Test90
+replaying P100.Test191
+replaying P100.Test5
+replaying P100.Test59
+replaying P100.Stabilizer
+replaying P100.Test162
+replaying P100.Test32
+replaying P100.Test70
+replaying P100.Test44
+replaying P100.Test21
+replaying P100.Test148
+replaying P100.Binary4
+replaying P100.Pair257
+replaying P100.Test192
+replaying P100.Test161
+replaying P100.Test135
+replaying P100.Test132
+replaying P100.Test52
+replaying P100.Test26
+replaying P100.Ternary0
+replaying P100.Product
+replaying P100.Test108
+replaying P100.Test19
+replaying P100.Test138
+replaying P100.Test183
+replaying P100.BinaryClosure
+replaying P100.Test1
+replaying P100.Ternary13
+replaying P100.Test4
+replaying P100.Closure
+replaying P100.Test78
+replaying P100.Ternary8
+replaying P100.Test40
+replaying P100.Test123
+replaying P100.Rays
+replaying P100.Test184
+replaying P100.Test39
+replaying P100.Test13
+replaying P100.Test118
+replaying P100.Test31
+replaying P100.Pair4
+replaying P100.Test103
+replaying P100.Test54
+replaying P100.Test85
+replaying P100.Test106
+replaying P100.Test88
+replaying P100.Test42
+replaying P100.Test177
+replaying P100.Test182
+replaying P100.Ternary10
+replaying P100.Test71
+replaying P100.Test0
+replaying P100.Test30
+replaying P100.Test137
+replaying P100.Test79
+replaying P100.Test95
+replaying P100.Test35
+replaying P100.Test146
+replaying P100.Overlap
+replaying P100.Pairs
+replaying P100.Pair252
+replaying P100.Orbit
+replaying P100.Lines
+replaying P100.Test65
+replaying P100.Ternary5
+replaying P100.Test144
+replaying P100.LineSound
+replaying P100.Test7
+replaying P100.Test133
+replaying P100.Test53
+replaying P100.Test91
+replaying P100.Test188
+replaying P100.Test128
+replaying P100.Actions
+replaying P100.Test190
+replaying P100.Test36
+replaying P100.Test75
+replaying P100.Test127
+replaying P100.Test69
+replaying P100.Test113
+replaying P100.Wigner
+replaying P100.Binary0
+replaying P100.Test102
+replaying P100.Templates
+replaying P100.Test14
+replaying P100.Test83
+replaying P100.Test8
+replaying P100.Test67
+replaying P100.Ternary3
+replaying P100.Pair75
+replaying P100.Pair32
+replaying P100.Binary1
+replaying P100.Test9
+replaying P100.Test112
+replaying P100.Test29
+replaying P100.Test178
+replaying P100.Test41
+replaying P100.Test143
+replaying P100.AllGraphs
+replaying P100.Pair0
+replaying P100.Test187
+replaying P100.Test77
+replaying P100.Test174
+replaying P100.Test48
+replaying P100.Foundation
+replaying P100.Test165
+replaying P100.Test142
+replaying P100.Ternary1
+replaying P100.Test3
+replaying P100.Test92
+replaying P100.Test23
+replaying P100.Test33
+replaying P100.Pair346
+replaying P100.Test80
+replaying P100.Test16
+replaying P100.Test171
+replaying P100.Ternary11
+replaying P100.Test136
+replaying P100.Pair61
+replaying P100.Test74
+replaying P100.Pair251
+replaying P100.Pair24
+replaying P100.Test43
+replaying P100.Pair38
+replaying P100.Pair65
+replaying P100.Pair52
+replaying P100.Test50
+replaying P100.Test151
+replaying P100.Test72
+replaying P100.Test141
+replaying P100.Test46
+replaying P100.Test99
+replaying P100.Test115
+replaying P100.Solved
+replaying P100.Test140
+replaying P100.Test158
+replaying P100.Test38
+replaying P100.Test166
+replaying P100.Test119
+replaying P100.Test170
+replaying P100.Test147
+replaying P100.Test93
+replaying P100.Binary2
+replaying P100.Pair36
+replaying P100.Test6
+replaying P100.Test156
+replaying P100.Pair345
+replaying P100.Test153
+replaying P100.Test117
+replaying P100.Test58
+replaying P100.Pair333
+replaying P100.Test114
+replaying P100.Check
+replaying P100.Test194
+replaying P100.Test17
+replaying P100.Test164
+replaying P100.Test10
+replaying P100.Pair60
+replaying P100.Test56
+replaying P100.Test159
+replaying P100.Test27
+replaying P100.Test104
+replaying P100.Test131
+replaying P100.Tails
+replaying P100.Test11
+replaying P100.Pair73
+replaying P100.Frame
+replaying P100.Isotropy
+replaying P100.Test73
+replaying P100.Test45
+replaying P100.Test185
+replaying P100.Test64
+replaying P100.Test122
+replaying P100.Test145
+replaying P100.Test68
+replaying P100.Test111
+replaying P100.Ternary6
+replaying P100.Test97
+replaying P100.Binary6
+replaying P100.Test24
+replaying P100.Test110
+replaying P100.Test18
+replaying P100.Data
+replaying P100.Pair67
+replaying P100.Test28
+replaying P100.Test130
+replaying P100.Pair16
+replaying P100.Families
+replaying P100.Test86
+replaying P100.Binary7
+replaying P100.Test150
+replaying P100.Ternary7
+replaying P100.Test160
+replaying P100.Payload
+replaying P100.Test125
+replaying P100.Test49
+replaying P100.Test94
+replaying P100.Pair26
+replaying P100.Binary3
+replaying P100.Ternary12
+replaying P100.Test152
+replaying P100.Test60
+replaying P100.Test124
+replaying P100.Test76
+replaying P100.Components
+replaying P100.Invariant
+replaying P100.Test22
+replaying P100.Test109
+replaying P100.Test96
+replaying P100.Test167
+replaying P100.Test87
+replaying P100.Test2
+replaying P100.Ternary2
+replaying P100.Test55
+replaying P100.Test105
+replaying P100.Test155
+replaying P100.Test20
+replaying P100.Test189
+replaying P100.Test107
+replaying P100.Test89
+replaying P100.Test57
+replaying P100.Test98
+replaying P100.Test129
+replaying P100.Test116
+replaying P100.Test149
+replaying P100.Test51
+replaying P100.Pair53
+replaying P100.Test139
+replaying P100.Test63
+replaying P100.Test61
+replaying P100.Ternary9
+replaying P100.Pair33
+replaying P100.Pair339
+replaying P100.Test163
+replaying P100.Certificate
+replaying P100.Test100
+replaying P100.Pair62
+replaying P100.Test25
+replaying P100.Test193
+replaying P100.Plane
+replaying P100.Classification
+replaying P100.Test154
+replaying P100.Graph
+replaying P100.Test181
+replaying P100.PairData
+replaying P100.Ternary4
+replaying P100.Test126
+replaying P100.Test37
+replaying P100.Test84
+replaying P100.Reductions
+replaying P100.Test169
+replaying P100.Test81
+replaying P100.Test179
+replaying P100.Trees
+replaying P100.Test134
+replaying P100.Test12
+replaying P100.Test157
+replaying P100.Test176
+replaying P100.Triple
+replaying P100.Test172
+replaying P100.Test186
+replaying P100.Test175
+replaying P100.Test101
+replaying P100.Test121
+replaying P100.Pair18
+replaying P100.Test62
+replaying P100.Routes
+replaying P100
+
+Command: lake env leanchecker --verbose P100.Projection P100.Postselection P100.Clifford P100.Protocols
+replaying P100.Protocols
+replaying P100.Clifford
+replaying P100.Postselection
+replaying P100.Projection
+
+Command: lake env leanchecker --verbose P100.Arity P100.Result
+replaying P100.Result
+replaying P100.Arity
+
+Command: lake env leanchecker --verbose P100.PhasePoint P100.Kraus P100.Weyl P100.Pauli P100.MatrixTree P100.Conditioning P100.Obstruction
+replaying P100.Obstruction
+replaying P100.Conditioning
+replaying P100.MatrixTree
+replaying P100.Pauli
+replaying P100.Weyl
+replaying P100.Kraus
+replaying P100.PhasePoint
+
+Independent endpoint check: lake env leanchecker --verbose P100.Obstruction
+Endpoint: replaying P100.Obstruction
+endpoint_replay_exit=0

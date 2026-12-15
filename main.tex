@@ -1,0 +1,304 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage[margin=1in,headheight=15pt,headsep=18pt]{geometry}
+\definecolor{ink}{HTML}{17354F}
+\definecolor{accent}{HTML}{006963}
+\definecolor{wash}{HTML}{ECF5F4}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}PHYSICS COMMONS\quad /\quad FRONTIER 100}
+\fancyhead[R]{\small\sffamily\color{accent}Qutrit stabilizer trees}
+\fancyfoot[L]{\small\sffamily\color{ink}Invariant-cone certificate\quad /\quad Lean 4.35.0}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\cone}{\mathcal C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\tagline}[1]{\par{\small\sffamily\bfseries\color{accent}#1}\par}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\pagehead}[2]{\tagline{#1}\vspace{3pt}{\LARGE\sffamily\bfseries\color{ink}#2\par}\medskip}
+\raggedbottom
+\begin{document}
+\tagline{EXACT OBSTRUCTION\quad /\quad BINARY AND TERNARY TREES}
+{\huge\sffamily\bfseries\color{ink} A sharp fidelity ceiling for qutrit\\[4pt]
+Strange-state distillation trees\par}
+\medskip
+Let $S=(|1\rangle-|2\rangle)/\sqrt{2}$ and supply independent copies of
+$\rho_\epsilon=(1-\epsilon)|S\rangle\langle S|+\epsilon I/3$. Noise levels
+may differ from leaf to leaf. A vertex takes at most three incoming qutrits
+and passes one qutrit to its parent. The children are disjoint. In particular,
+there is no separate quantum memory connecting two child subtrees.
+
+\smallskip
+\begingroup\setlength{\fboxsep}{11pt}
+\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-22pt\relax}
+\textbf{Theorem.} For $3/8\leq\epsilon\leq 1$ at every source, every
+nonzero accepted output of such a finite stabilizer tree has, after
+normalization, Strange fidelity at most $3/4$. The bound holds after any
+single-site Clifford correction, with arbitrary syndrome choices, positive
+rescaling and mixing of refined histories. It is attained at a single leaf.
+\end{minipage}}\endgroup
+
+\heading{Why the bound is uniform in depth}
+The proof works with unnormalized Wigner arrays. It constructs one cone
+containing all allowed inputs and invariant under every refined vertex.
+Addition combines accepted outcomes; scaling accounts for success factors
+and normalization. No induction step divides by a possibly zero success
+probability. Every nonzero array in the cone has positive total mass.
+
+For a fixed classical history all local choices are fixed. The resulting
+branch is a tree of contractions on independent child messages. Distinct
+histories need not have the same tree, noise levels, or corrections. Adding
+the branch arrays before normalizing gives the correct probability-weighted
+mixture. A uniform ceiling excludes convergence to fidelity one even for a
+sequence of different protocols.
+
+\heading{Scope of the formal statement}
+We use the affine symplectic, odd-prime phase-space definition of stabilizer
+operations. The Lean objects \code{Branch} and \code{Tableau} describe
+commuting Choi labels; \code{Clifford} describes an affine symplectic
+transformation. The proof derives the reduction from arbitrary ancillary
+syndrome projections to four-site labels and then to finite graphs. The
+matrix formulation starts with Kraus operators whose Choi outer products
+are scaled stabilizer projectors. It proves the phase-space transfer rule
+and the sharp fidelity bound on complex matrices.
+
+This is an obstruction for the stated message width, not a solution of the
+unrestricted code search. In particular it does not limit a vertex that
+retains several independent logical qutrits. The matrix benchmark and this
+tree model are deliberately separate.
+
+\newpage
+\pagehead{01\quad /\quad GEOMETRY}{From Wigner coordinates to a cone}
+Use $q,p,t\in\F$, $\omega=\exp(2\pi i/3)$, and row-major order $3q+p$.
+The single-site convention is
+\[
+ W_\rho(q,p)=\frac13\sum_t \omega^{-pt}\rho_{q+t/2,q-t/2}.
+\]
+The real formula in \code{wigner} takes the real part, which agrees with
+this expression on Hermitian matrices. Summing over momentum gives the
+diagonal. At the origin $3W(0,0)$ is the expectation of reflection
+$|q\rangle\mapsto|-q\rangle$. Its unique negative eigendirection is $S$.
+Thus for unit trace,
+\[
+ F_S(\rho)=\frac{1-3W_\rho(0,0)}2,\qquad
+ W_{\rho_\epsilon}=(1-\epsilon)(-1/3,1/6,\ldots,1/6)+\epsilon\mathbf 1/9.
+\]
+Both identities are proved in Lean. Transposition reverses momentum.
+Translations, Fourier rotation and a shear act by permutations of this
+plane; a Clifford correction changes which point is tested.
+
+\heading{The generators}
+Take the twelve integer arrays in \code{Foundation.seed} and their affine
+determinant-one images. There are 216 group elements and 633 distinct
+arrays. The actual real conic hull \code{Hull} is generated by the latter
+list, not by arbitrary reorderings of the nine entries. Its constructors
+are a listed ray, addition, and multiplication by a nonnegative real.
+The proof checks the action of the generating permutations on this list,
+including momentum reversal. It does not require every ray to be a state.
+
+The first seed is the indicator of $q=0$. The second is
+$v=(-8,7,\ldots,7)$. The three parallel row indicators sum to the
+constant array, hence $u=\mathbf 1/9$ is in the cone. Direct substitution
+gives the nonnegative decomposition
+\[
+ W_{\rho_\epsilon}=\frac{1-\epsilon}{30}v+\frac{8\epsilon-3}{5}u.
+\]
+The boundary array is $v/48$. In particular no approximation to the
+noise interval is used.
+
+\heading{A separating inequality}
+Write $M(y)=\sum_z y(z)$. Each ray satisfies $6y(z)\geq-M(y)$ at each
+point, checked over the integers. The same inequality holds throughout
+$\cone$ by linearity. If $M(y)\leq0$ then all entries are nonnegative,
+so the only possibility is $y=0$. Otherwise $y(z)/M(y)\geq-1/6$ and
+the fidelity is at most $(1+3/6)/2=3/4$. The remaining work is closure.
+
+\newpage
+\pagehead{02\quad /\quad EXACT ARITHMETIC}{Closure of the two contractions}
+Define the row convolution and the three-input contraction by
+\begin{align*}
+ B(L,R)(q,p)&=\sum_t L(q,t)R(q,p-t),\\
+ T(L,R,U)(w)&=\sum_{x-y=w} L(x)R(y)U(x+y).
+\end{align*}
+In the second line $x,y,w\in\F^2$. Equivalently $y=x-w$ and
+$x+y=-x-w$. This convention gives the perfect-tensor output up to a
+momentum reflection, which preserves the cone. Positive overall constants
+are immaterial. Multilinearity reduces both tests to rays.
+
+\heading{Integer witnesses and their coverage}
+For each nontrivial representative $y$, the witness has the form
+$s y=\sum_j n_j v_{i_j}$ with $s>0$ and natural coefficients. The files
+\code{cone.json} and \code{ternary.json} supply respectively 853 and
+1,338 such identities. Lean reads the two lists and proves that their
+concatenation is exactly the scale-and-terms projection of the verified
+entries. Each identity checks all nine coordinates. Dividing by $s$ in the
+real cone is justified only after the positive-integer check.
+
+The coverage proof is distinct from the identity tests. For $B$, momentum
+translations depending affinely on the row of one argument act by the
+same translation on the result. Joint row shifts and inversion provide
+further reductions. The kernel checks the maps to the representative
+lists and the product equalities. The independent enumeration also tests
+all $633\cdot634/2=200661$ unordered pairs.
+
+For $T$, exchanging the first two arguments negates the output. Exchanging
+the last two is compensated by negating the first. A common linear change
+and translations $u,v$ on the first two points induce translations $u+v$
+on the third and $u-v$ on the output. The proof sorts the three orbit
+families, takes the first ray to its seed, then reduces the second while
+fixing that seed. It checks that the transformed third ray still belongs
+to the appropriate list. A line in the first slot reduces directly to $B$
+with a row reflection. The other cases occupy 195 rows of 55,269 tests in
+total. No claim that the orbit choices are minimal is needed.
+
+\heading{The line test}
+For each parallel class $d$ let $m_d$ be the smallest of its three line
+sums. Give each line its own sum minus $m_d$ as coefficient. At a point
+the weighted indicators sum to $3y(z)+M(y)-\sum_d m_d$: every other
+point occurs once. If $\sum_d m_d\geq M(y)$, add the nonnegative
+constant difference and divide by three. \code{lineSound} proves this
+identity. The remaining tests use explicit conic decompositions.
+
+\newpage
+\pagehead{03\quad /\quad LOCAL CLASSIFICATION}{Four-site tensors without a normal-form oracle}
+A refined Choi label array has 81 distinct pairs $(q,p)$ with
+$q,p\in\F^4$, translated by an arbitrary offset. Before translation the
+pairs obey $q\cdot p'=q'\cdot p$. The contraction evaluates the three
+input Wigner arrays at the first three sites with their momenta reversed,
+multiplies them, and sums over labels compatible with the output point.
+This is the phase-space Choi contraction, with positive scale omitted.
+
+\heading{Eliminating a singular position projection}
+Suppose two labels have the same $q$ and different momenta. Their momentum
+difference $h$ satisfies $q'\cdot h=0$ for every label. Choose $i$ with
+$h_i\ne0$. On this support $q_i$ is fixed by the other positions. A local
+quarter turn $(q_i,p_i)\mapsto(p_i,-q_i)$ therefore creates no new
+position collisions and separates the chosen pair. Strict decrease of the
+number of colliding ordered pairs proves termination. The rotations of both
+input and output planes are accounted for in the contraction.
+
+When position is injective it is bijective. Write the momentum as $f(q)$.
+Commutation with the label at each basis vector gives
+$f_i(q)=q\cdot f(e_i)$. Hence $f$ is linear with a symmetric matrix.
+Diagonal terms are local shears. Six free entries remain, describing
+$3^6=729$ weighted graphs, including disconnected ones.
+
+\heading{Evaluating every graph}
+For a symmetric zero-diagonal matrix $G$, pair the output against an
+arbitrary test array $D$. The resulting scalar is
+\[
+ \sum_{q\in\F^4} L(q_1,(Gq)_1)R(q_2,(Gq)_2)
+ U(q_3,(Gq)_3)D(q_4,(Gq)_4).
+\]
+Input reflections can be absorbed into $L,R,U$. A signed vertex change,
+input swaps and local complementation preserve representability of this
+functional by a cone element. For example, at vertex $i$, change
+$q_i$ to $q_i-(Gq)_i$ and shear its neighbors. The new off-diagonal
+edge $jk$ away from $i$ has weight $G_{jk}+G_{ji}G_{ik}$. The proof uses
+an explicit inverse change of summation variables.
+
+The 624 connected graphs reduce to a star, a path or a signed square.
+The first two use two convolutions; the square uses $T$. The 105 others
+reduce to six templates. Their factors use nonnegative line marginals and
+pairwise overlaps. The latter are proved on all rays by simultaneous
+permutation and extended by bilinearity. In both classes the reconstruction
+of every graph from its recorded sequence of moves is checked in Lean.
+
+\newpage
+\pagehead{04\quad /\quad POSTSELECTION}{Syndrome projections and the final theorem}
+For $n$ measured auxiliary sites, put $E=\F^n$. The linear part of a
+stabilizer tableau has domain $V=\F^{4+n}$ and components
+\[
+ A:V\to\F^8,\qquad Q:V\to E,\qquad P:V\to E^*.
+\]
+The joint map is injective. Its labels commute:
+$[Au,Av]+Pv(Qu)-Pu(Qv)=0$, where $[\ ,\ ]$ is the alternating form on
+the four external sites. In \code{Clifford.tableau} these properties
+follow by applying a symplectic automorphism to the zero-momentum
+preparation. Displacements shift the target and the external label.
+
+\heading{The dimension and multiplicity argument}
+Let $K=\ker Q$, $B=A|_K$, and $r=\dim\operatorname{im}Q$. Then
+$\operatorname{im}B$ is isotropic in eight dimensions, so it has dimension
+at most four. On $\ker B$, the map $P$ is injective and its image
+annihilates $\operatorname{im}Q$. Consequently
+\[
+ \dim\ker B\leq n-r,\qquad
+ \dim\operatorname{im} B\geq (4+n-r)-(n-r)=4.
+\]
+This proves equality. An impossible syndrome gives zero. Otherwise choose
+one solution and subtract it. Each distinct projected label then occurs
+exactly $|\ker B|$ times, proved by a bijection of finite summation sets.
+An arbitrary number of ancillary coordinates is thus reduced to the
+four-site case, with a nonnegative multiplicity.
+
+\heading{Reading the result}
+The Choi convention uses up to three input ports. The \code{allArities}
+proof pads smaller vertices with independent stabilizer legs and line
+inputs; the chosen dummy contraction is exactly one. A fixed circuit history
+may be viewed as a Choi preparation by acting on halves of Bell pairs,
+keeping the three references and output, and projecting the other wires.
+The symplectic description of Clifford action is the operational convention
+here. A separate compilation theorem from a complex circuit language and
+the intrinsic Schmidt-cut characterization are not assumed as Lean lemmas.
+
+\code{P100.Result} proves the sharp bound and nonconvergence for the
+inductive experiment. The proof of closure uses no complexity or depth limit.
+The attached verification transcript records the kernel replay and the
+axiom dependencies. The independent integer checker is a cross-check;
+neither a numerical optimizer nor that checker is used as a proof rule.
+
+\newpage
+\pagehead{05\quad /\quad MATRIX SEMANTICS}{From Pauli projectors to Kraus trees}
+The matrix statement does not assume the vertex preserves the cone or
+even that its Wigner transform has a prescribed support. Let
+$\chi(t)=\omega^t$. The symmetric Weyl convention used in \code{Weyl}
+and the phase-point matrices used in \code{PhasePoint} are
+\begin{align*}
+ D_{x,z}(a,b)&=[a-b=x]\,\chi(-(a+b)z),\\
+ A_{q,p}(a,b)&=[q=-(a+b)]\,\chi(p(a-b)).
+\end{align*}
+Here brackets denote indicators. The phase-point formula is equivalent to
+the three nonzero entries in the Lean definition. Character orthogonality
+gives $\sum_{q,p}\chi(qz-px)A_{q,p}=3D_{x,z}$. Lean proves this identity,
+the multiplicative law for $\chi$, and $W_{A_{q,p}}=\delta_{(q,p)}$.
+
+\heading{An intrinsic stabilizer condition}
+On $m$ sites let $G:\F^m\to(\F^2)^m$ be injective and linear, with
+maximal commuting image $L=L^\perp$ for the alternating form
+$[u,v]=\sum_i(q_i z_i-p_i x_i)$. Write $D$ and $A$ on several sites
+for tensor products. For an offset $c$, the unnormalized stabilizer
+projector is the sum of the commuting Weyl operators with their phases:
+\[
+ \sum_t \chi(-[c,Gt])D_{Gt}=\sum_t A_{Gt+c}.
+\]
+To see the equality, expand the left side by the one-site identity. The
+coefficient of $A_u$ is $3^{-m}\sum_t\chi([u-c,Gt])$. Translation of
+the summation variable by a label of nontrivial character forces this sum
+to vanish off $c+L$. On the coset the coefficient is one. This proof is
+formalized in \code{stabilizerExpansion}.
+
+\heading{Contraction and conditioning}
+For a Kraus matrix $K$ on $k\leq3$ inputs the requirement is that the
+outer product of its vectorization be a nonnegative multiple of this
+Pauli sum on $k+1$ sites. Expand the actual product
+$K(\bigotimes_j\rho_j)K^\dagger$. Each Hermitian input contributes
+$\sum_{a,b}\rho_j(a,b)A_{q,p}(a,b)=3W_{\rho_j}(q,-p)$.
+The output factor contributes its point indicator. The result is precisely
+the Choi contraction times the scalar gain and $3^k$. Matrix induction
+preserves Hermiticity. Injectivity of the transform on Hermitian matrices
+then gives positive trace for every nonzero accepted output. The final
+statement is \code{P100.Exact.sharpObstruction}.
+
+\tagline{Provenance}
+{\small Accepted Physics Commons issue \#784
+(\code{bochencs/frontier-p100-binary-closure}) supplied the 633-ray invariant
+cone construction and the unchanged integer witnesses \code{cone.json} and
+\code{ternary.json}. This package provides the complete machine-checked Lean
+4.35.0 formalization (293 modules, 471 theorems, no \code{sorry}): the full
+complex Kraus-matrix endpoint, binary and ternary tree closure at arbitrary
+depth, and kernel-checked orbit and facet certificates.\par}
+\end{document}
